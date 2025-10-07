@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajanvaraus</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="header">
+        <div class="logo-nav">
+            <div class="logo">
+             <img src="Logo.jpg">
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html">Etusivu</a>
+                <a href="sivu2.html">Miksi juuri Korpiselle?</a>
+                <a href="sivu3.html" class="active">Ajanvaraus</a>
+                <a href="sivu4.html">Yhteystiedot</a>
+            </nav>
+        </div>
+        <div>
+            <div class="main-title">Ajanvaraus</div>
+        </div>
+    </div>
+    <div class="section">
+        <div class="booking-section">
+            <div class="booking-title">Kalenteri</div>
+            <div class="calendar">
+                <!-- Voit korvata tämän oikealla kalenterikomponentilla -->
+                <label for="date">Valitse aloituspäivä:</label>
+                <input type="date" id="date" name="date">
+                <label for="end-date" style="margin-top:16px;">Valitse päättymispäivä:</label>
+                <input type="date" id="end-date" name="end-date">
+            </div>
+            <div class="time-select">
+                <label for="start">Alkaa:</label>
+                <input type="time" id="start" name="start">
+                <label for="end">Päättyy:</label>
+                <input type="time" id="end" name="end">
+            </div>
+            <button style="background:#b08a36;color:#fffbe0;padding:8px 20px;border:none;border-radius:8px;cursor:pointer;">Varaa aika</button>
+        </div>
+    </div>
+    <a href="sivu4.html" class="arrow-next" title="Seuraava sivu">
+        <span>Seuraava</span>
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </a>
+</body>
+</html>

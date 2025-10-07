@@ -1,0 +1,426 @@
+@font-face {
+    font-family: 'FiraCodeiScript';
+    src: url('https://cdn.jsdelivr.net/gh/tonsky/FiraCode@6.2/distr/woff2/FiraCode-Regular.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400;
+}
+@font-face {
+    font-family: 'FiraCodeiScript';
+    src: url('https://cdn.jsdelivr.net/gh/kencrocken/FiraCodeiScript@master/FiraCodeiScript-Regular.woff2') format('woff2');
+    font-style: italic;
+    font-weight: 400;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: #221b13;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #f7f4ec;
+    overflow-y: auto;
+}
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    padding: 48px 60px 0 60px;
+    background: #2a2116;
+    border-bottom: 3px solid #b08a36;
+    position: relative;
+}
+
+.logo-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-right: 48px;
+}
+
+.logo {
+    width: 140px; /* Suurempi logo vasempaan yläreunaan */
+    height: 140px;
+    border-radius: 24px;
+    background: #5e3b18;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 28px;
+    box-shadow: 0 6px 32px rgba(157, 117, 43, 0.22);
+}
+.logo img {
+    max-width: 95%;
+    max-height: 95%;
+    display: block;
+}
+
+/* Lisää tämä sääntö heti .logo img jälkeen: */
+.image-box img {
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.nav-menu a {
+    text-decoration: none;
+    color: #f7f4ec;
+    background: #3a2e1e;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: background 0.15s, color 0.15s;
+    border: 1.5px solid #b08a36;
+    font-family: 'FiraCodeiScript', 'Fira Code', monospace;
+    font-style: italic;
+}
+.nav-menu a.active,
+.nav-menu a:hover {
+    background: #ffd700;
+    color: #2d2418;
+}
+
+.main-title {
+    font-family: 'FiraCodeiScript', 'Pacifico', cursive;
+    font-size: 5.5rem;
+    color: #ffd700;
+    font-weight: bold;
+    text-shadow: 0 4px 24px #2d2418, 0 2px 12px #b08a36;
+    margin-bottom: 1.2em;
+    margin-top: 0.7em;
+    letter-spacing: 0.06em;
+    line-height: 1.1;
+    font-style: italic;
+}
+
+.section {
+    padding: 56px 80px 0 80px;
+}
+
+.text-image-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 48px;
+    margin-bottom: 48px;
+}
+.text-image-row.reverse {
+    flex-direction: row-reverse;
+}
+
+.small-title {
+    font-size: 2.4rem;
+    color: #ffd700;
+    font-family: 'FiraCodeiScript', 'Pacifico', cursive;
+    font-weight: bold;
+    margin-bottom: 0.8em;
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 8px #2d2418;
+    font-style: italic;
+}
+
+/* Kaikki kuvat saman kokoisiksi (300x200px) */
+.image-box,
+.profile-image {
+    background: #2a2116;
+    border: 3px solid #ffd700;
+    border-radius: 14px;
+    min-width: 300px;
+    min-height: 200px;
+    max-width: 300px;
+    max-height: 200px;
+    flex: 0 0 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    color: #ffd700;
+    font-style: italic;
+    font-family: 'FiraCodeiScript', 'Fira Code', monospace;
+    box-shadow: 0 2px 16px #b08a36;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+/* Poistetaan erikoissäännöt, jotta kaikki kuvat ovat saman kokoisia
+.text-image-row .image-box:first-child,
+.text-image-row.reverse .image-box:last-child {
+    min-width: 180px;
+    min-height: 120px;
+    max-width: 300px;
+    max-height: 200px;
+    flex: none;
+    border-width: 2px;
+}
+.text-image-row.reverse .image-box:first-child {
+    min-width: 180px;
+    min-height: 120px;
+    max-width: 300px;
+    max-height: 200px;
+    flex: none;
+    border-width: 2px;
+}
+*/
+
+.cta-row {
+    display: flex;
+    align-items: center;
+    margin-top: 80px;
+    gap: 48px;
+}
+.cta-title {
+    font-family: 'FiraCodeiScript', 'Pacifico', cursive;
+    font-size: 4.2rem;
+    color: #ffd700;
+    font-weight: bold;
+    text-shadow: 0 2px 12px #2d2418, 0 1px 8px #b08a36;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    font-style: italic;
+}
+
+.arrow-next {
+    position: fixed;
+    right: 32px;
+    bottom: 32px;
+    display: flex;
+    align-items: center;
+    color: #ffd700;
+    font-size: 2.6rem;
+    font-weight: bold;
+    cursor: pointer;
+    gap: 10px;
+    transition: color 0.15s;
+    z-index: 100;
+    background: #2a2116;
+    border-radius: 50%;
+    padding: 16px;
+    border: 2px solid #b08a36;
+    box-shadow: 0 2px 12px #2d2418;
+    font-family: 'FiraCodeiScript', 'Fira Code', monospace;
+    font-style: italic;
+}
+.arrow-next:hover {
+    color: #2d2418;
+    background: #ffd700;
+}
+.arrow-next svg {
+    width: 54px; height: 54px;
+    fill: currentColor;
+}
+
+.profile-section {
+    display: flex;
+    flex-direction: row;
+    gap: 48px;
+    margin-bottom: 48px;
+}
+.profile-text {
+    flex: 1;
+}
+
+.paragraph {
+    font-size: 2rem;
+    margin-bottom: 2em;
+    color: #f7f4ec;
+    line-height: 1.7;
+    letter-spacing: 0.02em;
+    font-family: 'FiraCodeiScript', 'Segoe UI', Arial, sans-serif;
+    font-style: italic;
+}
+
+.booking-title {
+    font-family: 'FiraCodeiScript', 'Pacifico', cursive;
+    font-size: 4.2rem;
+    color: #ffd700;
+    font-weight: bold;
+    text-shadow: 0 2px 12px #2d2418, 0 1px 8px #b08a36;
+    margin-bottom: 1.8em;
+    letter-spacing: 0.04em;
+    font-style: italic;
+}
+
+.booking-section {
+    background: #2a2116;
+    border-radius: 24px;
+    padding: 64px 48px;
+    box-shadow: 0 2px 24px #b08a36;
+    max-width: 1000px;
+    margin: 0 auto 64px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 4px solid #ffd700;
+}
+.calendar {
+    margin-bottom: 48px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.calendar label {
+    font-size: 2rem;
+    color: #ffd700;
+    margin-bottom: 16px;
+    font-family: 'FiraCodeiScript', 'Fira Code', monospace;
+    font-style: italic;
+}
+.calendar input[type="date"] {
+    font-size: 1.7rem;
+    padding: 18px 32px;
+    border-radius: 12px;
+    border: 3px solid #b08a36;
+    background: #f7f4ec;
+    color: #2d2418;
+    margin-bottom: 24px;
+    font-family: 'FiraCodeiScript', 'Fira Code', monospace;
+    font-style: italic;
+}
+
+.time-select {
+    display: flex;
+    gap: 36px;
+    margin-bottom: 36px;
+    width: 100%;
+}
+.time-select label {
+    font-size: 1.7rem;
+    font-weight: bold;
+    color: #ffd700;
+    margin-right: 16px;
+    font-family: 'FiraCodeiScript', 'Fira Code', monospace;
+    font-style: italic;
+}
+.time-select input[type="time"] {
+    font-size: 1.5rem;
+    padding: 14px 24px;
+    border-radius: 12px;
+    border: 3px solid #b08a36;
+    background: #f7f4ec;
+    color: #2d2418;
+    font-family: 'FiraCodeiScript', 'Fira Code', monospace;
+    font-style: italic;
+}
+
+.booking-section button {
+    background: linear-gradient(90deg, #b08a36 0%, #ffd700 100%);
+    color: #2d2418;
+    padding: 24px 60px;
+    border: none;
+    border-radius: 14px;
+    font-size: 2.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 28px;
+    box-shadow: 0 2px 18px #2d2418;
+    transition: background 0.2s, color 0.2s;
+    font-family: 'FiraCodeiScript', 'Fira Code', monospace;
+    font-style: italic;
+}
+.booking-section button:hover {
+    background: linear-gradient(90deg, #ffd700 0%, #b08a36 100%);
+    color: #3a2e1e;
+}
+
+.contact-title {
+    font-family: 'FiraCodeiScript', 'Pacifico', cursive;
+    font-size: 4.2rem;
+    color: #ffd700;
+    font-weight: bold;
+    text-shadow: 0 2px 12px #2d2418, 0 1px 8px #b08a36;
+    margin-bottom: 1.8em;
+    letter-spacing: 0.04em;
+    font-style: italic;
+}
+.contact-info {
+    background: #2a2116;
+    border-radius: 18px;
+    padding: 40px 40px;
+    box-shadow: 0 2px 18px #b08a36;
+    max-width: 620px;
+    font-size: 1.8rem;
+    margin-bottom: 48px;
+    border: 3px solid #ffd700;
+    color: #f7f4ec;
+    font-family: 'FiraCodeiScript', 'Segoe UI', Arial, sans-serif;
+    font-style: italic;
+}
+.contact-info .small-title {
+    margin-bottom: 0.6em;
+    font-size: 2rem;
+    color: #ffd700;
+    font-family: 'FiraCodeiScript', 'Pacifico', cursive;
+    font-style: italic;
+}
+.contact-link {
+    color: #ffd700;
+    text-decoration: underline;
+    font-weight: bold;
+    font-size: 1.4rem;
+    font-family: 'FiraCodeiScript', 'Fira Code', monospace;
+    font-style: italic;
+}
+
+.footer-title {
+    font-family: 'FiraCodeiScript', 'Pacifico', cursive;
+    color: #ffd700;
+    font-size: 3.2rem;
+    font-weight: bold;
+    text-shadow: 0 1px 8px #2d2418;
+    margin-top: 80px;
+    margin-bottom: 80px;
+    text-align: center;
+    letter-spacing: 0.04em;
+    font-style: italic;
+}
+
+@media (max-width: 1200px) {
+    .main-title, .cta-title, .booking-title, .contact-title, .footer-title {
+        font-size: 2.7rem !important;
+    }
+    .section, .header {
+        padding: 24px 10px 0 10px;
+    }
+    .image-box, .profile-image {
+        min-width: 300px;
+        min-height: 200px;
+        max-width: 300px;
+        max-height: 200px;
+        flex: 0 0 300px;
+    }
+    .logo {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+@media (max-width: 900px) {
+    .header, .section, .profile-section, .text-image-row {
+        flex-direction: column;
+        gap: 24px;
+        padding: 24px 10px 0 10px;
+    }
+    .arrow-next {
+        right: 10px;
+        bottom: 10px;
+    }
+    .image-box, .profile-image {
+        min-width: 80vw;
+        min-height: 40vw;
+        max-width: 100vw;
+        max-height: 60vw;
+        flex: 0 0 80vw;
+    }
+    .logo {
+        width: 80px;
+        height: 80px;
+    }
+}
